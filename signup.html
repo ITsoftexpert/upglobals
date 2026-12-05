@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Open Your Account | UP Global Markets</title>
+<title>Register Now | UP Global Markets</title>
 <meta name="description" content="Trade gold on MetaTrader 5 with UP Global Markets: leverage up to 1:1000, spreads from 0.1 pips and $0 commission on the Standard account.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,9 +265,61 @@ footer b{color:#fff}
 .form-page .signup-sec{padding-block:72px;width:100%}
 .form-page .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .form-page .back:hover{text-decoration:underline}
+
+[hidden]{display:none!important}
+/* Registration layout: heading on top, form, then account details below */
+.signup.reg{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto;gap:28px;align-items:stretch}
+.reg-head{text-align:center;display:grid;gap:10px}
+.reg-head h1{margin:0;font:700 clamp(32px,4vw,46px)/1.15 var(--f);letter-spacing:-.02em;color:var(--ink)}
+.reg-head h1 em{font-style:normal;color:var(--blue)}
+.reg-head p{margin:0;font-size:17px;color:var(--muted)}
+.req{color:#D92D20}
+.reg-copy{border-top:1px solid var(--line);padding-top:28px;gap:14px}
+.reg-copy h2{font-size:clamp(24px,2.6vw,30px)!important;margin:0}
+.reg-copy p{font-size:16px!important;margin:0}
+.reg-copy .ticks{grid-template-columns:1fr 1fr;margin-top:4px}
+.zf select,.phone-row select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #D0D5DD;border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.05);appearance:auto}
+.zf select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,112,239,.15)}
+.phone-row{display:flex;gap:8px;align-items:stretch}
+.phone-row select{width:auto;max-width:118px;flex:none;padding-inline:10px}
+.phone-row input{flex:1;min-width:0}
+.otp-btn{flex:none;font:600 15px/1 var(--f);color:#fff;background:var(--blue);border:0;border-radius:8px;padding:0 18px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.otp-btn:hover{background:#175CD3}
+.otp-btn[disabled]{opacity:.6;cursor:not-allowed}
+.otp-box{display:grid;gap:8px;margin-top:10px;padding:14px;background:#fff;border:1px dashed #B2CCFF;border-radius:10px}
+.otp-box label{font-size:14px;color:var(--ink-2)}
+#otpCode{letter-spacing:.4em;font-weight:600;text-align:center}
+.otp-link{justify-self:start;background:none;border:0;padding:0;font:500 14px var(--f);color:var(--blue);cursor:pointer;text-decoration:underline}
+.otp-link[disabled]{color:var(--soft);cursor:default;text-decoration:none}
+.otp-ok{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600;color:var(--green)}
+.otp-ok .otp-link{margin-left:auto}
+.otp-msg{font-size:13px;color:var(--muted);min-height:0}
+.otp-msg.err{color:#D92D20}
+.otp-msg:empty{display:none}
+.phone-ok #Phone_Local,.phone-ok #Dial_Code{background:#F6FEF9;border-color:#75E0A7}
+.submit-err:empty{display:none}
+.submit-err{margin-top:-6px;text-align:center}
+.otp-test{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:#93370D;background:#FFFAEB;border:1px solid #FEDF89;border-radius:8px;padding:8px 12px}
+@media (max-width:720px){.reg-copy .ticks{grid-template-columns:1fr}.phone-row{flex-wrap:wrap}.phone-row select{max-width:none;flex:0 0 100px}.phone-row .otp-btn{flex:1 0 100%;padding:13px}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2299168244265764');
+fbq('track', 'PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2299168244265764&ev=PageView&noscript=1"
+/></noscript>
 
 <header class="head">
   <div class="wrap">
@@ -284,35 +336,68 @@ footer b{color:#fff}
   <section class="signup-sec" id="signup" aria-labelledby="signup-title">
     <div class="wrap">
       <a class="back" href="index.html">&larr; Back to home</a>
-      <div class="signup">
-        <div class="signup-copy">
-          <h2 id="signup-title">Try our platform <em>today</em></h2>
-          <p>Leave your details and you'll go straight on to open your MT5 account. Our team can help you get started.</p>
-          <ul class="ticks"><li>Leverage up to 1:500</li><li>$0 commission on the Standard account</li><li>Spreads from 0.1 pips</li><li>Start from depositing just $100</li></ul>
+      <div class="signup reg">
+        <div class="reg-head">
+          <h1 id="signup-title">Register <em>Now</em></h1>
+          <p>Create your UP Global Markets account in under a minute. Fields marked <span class="req">*</span> are required.</p>
         </div>
         <!-- Zoho CRM Web-to-Lead form (UGM Leads). Keep the action URL, hidden inputs and field names exactly as they are. -->
         <div id="crmWebToEntityForm" class="zcwf_lblLeft crmWebToEntityForm">
-          <form id="webform6766076000002418019" action="https://crm.zoho.com/crm/WebToLeadForm" name="WebToLeads6766076000002418019" method="POST" target="zf_lead_frame" onsubmit='javascript:document.charset="UTF-8"; if(checkMandatory6766076000002418019()===false) return false; setTimeout(function(){window.location.href="https://client.upforex.live/?tab=register";},1500); return true;' accept-charset="UTF-8">
+          <form id="webform6766076000002418019" action="https://crm.zoho.com/crm/WebToLeadForm" name="WebToLeads6766076000002418019" method="POST" target="zf_lead_frame" onsubmit="return upgmSubmit(event);" accept-charset="UTF-8">
             <!-- Do not remove this code. -->
             <input type="text" style="display:none;" name="xnQsjsdp" value="936d640b066b2c5d3a8dd161c9e3562e2b788b90fa26c417e35a8c6ed6533c3c">
             <input type="hidden" name="zc_gad" id="zc_gad" value="">
             <input type="text" style="display:none;" name="xmIwtLD" value="2b880957ba46a5c3d035090cd8189b1b019a6a2f3a2db16331ddfb03bc577ae7d14d683e26b44d35a316fb21d0b1f4fe">
             <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
-            <input type="text" style="display:none;" name="returnURL" value="https://client.upforex.live/?tab=register">
+            <input type="text" style="display:none;" name="returnURL" id="zReturnURL" value="https://client.upforex.live/?tab=register">
             <!-- Do not remove this code. -->
-            <div class="zf"><label for="First_Name">First Name</label><input type="text" id="First_Name" name="First Name" maxlength="40" autocomplete="given-name" placeholder=" " required></div>
-            <div class="zf"><label for="Last_Name">Last Name <span>*</span></label><input type="text" id="Last_Name" name="Last Name" maxlength="80" autocomplete="family-name" aria-required="true" placeholder=" " required></div>
-            <div class="zf full"><label for="Email">Email</label><input type="email" ftype="email" id="Email" name="Email" maxlength="100" autocomplete="email" placeholder=" " required></div>
-            <div class="zf"><label for="Phone">Phone</label><input type="tel" id="Phone" name="Phone" maxlength="30" autocomplete="tel" placeholder=" " required></div>
-            <div class="zf"><label for="Country">Country</label><input type="text" id="Country" name="Country" maxlength="100" autocomplete="country-name" list="countries" placeholder=" " required></div>
+            <div class="zf"><label for="First_Name">First Name <span class="req">*</span></label><input type="text" id="First_Name" name="First Name" maxlength="40" autocomplete="given-name" placeholder=" " aria-required="true" required></div>
+            <div class="zf"><label for="Last_Name_Input">Last Name</label><input type="text" id="Last_Name_Input" maxlength="80" autocomplete="family-name" placeholder=" "></div>
+            <!-- Zoho requires Last Name on a Lead. Filled from the field above, or "-" when the visitor leaves it empty. -->
+            <input type="hidden" id="Last_Name" name="Last Name" value="">
+            <div class="zf full"><label for="Email">Email <span class="req">*</span></label><input type="email" ftype="email" id="Email" name="Email" maxlength="100" autocomplete="email" placeholder=" " aria-required="true" required></div>
+            <div class="zf"><label for="Country">Country <span class="req">*</span></label><input type="text" id="Country" name="Country" maxlength="100" autocomplete="country-name" list="countries" placeholder="Start typing your country" aria-required="true" required></div>
             <datalist id="countries"></datalist>
+            <div class="zf"><label for="Trading_Experience">Trading Experience</label>
+              <select id="Trading_Experience">
+                <option value="" selected>Select your experience</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Experienced">Experienced</option>
+              </select>
+            </div>
+            <div class="zf full"><label for="Phone_Local">Phone Number <span class="req">*</span></label>
+              <div class="phone-row">
+                <select id="Dial_Code" aria-label="Country code"></select>
+                <input type="tel" id="Phone_Local" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="Mobile number" aria-required="true" required>
+                <button type="button" class="otp-btn" id="otpSend">Get OTP</button>
+              </div>
+              <input type="hidden" id="Phone" name="Phone" value="">
+              <div class="otp-box" id="otpBox" hidden>
+                <label for="otpCode">Enter the 6-digit code sent to <b id="otpTo"></b></label>
+                <div class="phone-row">
+                  <input type="text" id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{4,8}" placeholder="------">
+                  <button type="button" class="otp-btn" id="otpVerify">Verify</button>
+                </div>
+                <button type="button" class="otp-link" id="otpResend" disabled>Resend code</button>
+              </div>
+              <div class="otp-ok" id="otpOk" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#079455"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Phone number verified</span><button type="button" class="otp-link" id="otpChange">Change</button></div>
+              <div class="otp-msg" id="otpMsg" aria-live="polite"></div>
+              <div id="otpRecaptcha"></div>
+            </div>
             <label class="zprivacy"><input autocomplete="off" id="privacyTool6766076000002418019" type="checkbox" aria-errormessage="privacyErr6766076000002418019" onclick="disableErr6766076000002418019()"><span>I agree to the <a href="https://www.upforex.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and Terms of Service.</span></label>
             <div class="zerr" id="privacyErr6766076000002418019" aria-live="polite" style="visibility:hidden;">Please accept this</div>
             <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
-            <input type="submit" id="formsubmit" class="btn formsubmit zcwf_button" value="Trade now" aria-label="Submit">
+            <input type="submit" id="formsubmit" class="btn formsubmit zcwf_button" value="Sign Up Now" aria-label="Sign Up Now">
+            <div class="zerr submit-err" id="submitErr" aria-live="polite"></div>
             <p class="zfine">Risk warning: Trading in CFDs involves significant risk. Please trade responsibly.</p>
           </form>
-          <iframe name="zf_lead_frame" title="Lead submission" style="display:none" aria-hidden="true"></iframe>
+          <iframe name="zf_lead_frame" id="zf_lead_frame" title="Lead submission" style="display:none" aria-hidden="true"></iframe>
+        </div>
+        <div class="signup-copy reg-copy">
+          <h2>Try our platform <em>today</em></h2>
+          <p>Leave your details and you'll go straight on to open your MT5 account. Our team can help you get started.</p>
+          <ul class="ticks"><li>Leverage up to 1:500</li><li>$0 commission on the Standard account</li><li>Spreads from 0.1 pips</li><li>Start from depositing just $100</li></ul>
         </div>
       </div>
     </div>
@@ -439,9 +524,202 @@ footer b{color:#fff}
     _wfa_fstprtcken = {};
   }
   _wfa_fstprtcken[6766076000002418019] = true;
-  /* country suggestions */
-  (function(){ var d = document.getElementById('countries'); if (!d) return;
-    "United Arab Emirates,Saudi Arabia,Qatar,Kuwait,Bahrain,Oman,Egypt,Jordan,Lebanon,Morocco,Pakistan,Bangladesh,Sri Lanka,Nepal,Malaysia,Indonesia,Philippines,Thailand,Vietnam,Singapore,Nigeria,Kenya,South Africa,Ghana,United Kingdom,Germany,France,Italy,Spain,Turkey,Brazil,Mexico,Argentina,Colombia,Chile,Australia".split(",").forEach(function(c){ var o = document.createElement('option'); o.value = c; d.appendChild(o); });
+
+  /* =====================================================================
+     REGISTRATION SETTINGS - edit this block only.
+     ===================================================================== */
+  var UPGM_CONFIG = {
+    /* Page shown after a successful sign-up (same folder as this page). */
+    thankYouPage: 'thank-you.html',
+
+    /* Zoho field that receives Trading Experience. Add a "Trading Experience"
+       field to the Zoho web form and put its field name here (e.g. "LEADCF1").
+       Until then the answer is sent in the standard "Description" field. */
+    tradingExperienceField: 'Description',
+
+    /* Phone OTP provider:
+       'test'     - TEST MODE, no SMS is sent. The code is always 123456.
+                    A yellow notice is shown on the page. Do not go live with this.
+       'firebase' - Firebase Phone Authentication (works on a static site).
+                    Fill in the firebase block below.
+       'endpoint' - Your own server / SMS gateway (Twilio Verify, MSG91, etc.).
+                    POST {phone} to sendUrl and {phone, code} to verifyUrl,
+                    both must answer JSON {"ok": true} on success. */
+    otpProvider: 'firebase',
+    firebase: {
+      apiKey: 'AIzaSyDtqmNfQkKJWVXpFEOCZ-oOV_cY1mQcci8',
+      authDomain: 'upgm-landing.firebaseapp.com',
+      projectId: 'upgm-landing',
+      storageBucket: 'upgm-landing.firebasestorage.app',
+      messagingSenderId: '282026569551',
+      appId: '1:282026569551:web:a442be671e8b6995aa1f3a'
+    },
+    endpoint: { sendUrl: '', verifyUrl: '' },
+    resendSeconds: 30,
+    defaultDialCode: '+971'
+  };
+  /* ===================================================================== */
+
+  var UPGM_COUNTRIES = "Afghanistan|93,Albania|355,Algeria|213,Andorra|376,Angola|244,Antigua and Barbuda|1,Argentina|54,Armenia|374,Australia|61,Austria|43,Azerbaijan|994,Bahamas|1,Bahrain|973,Bangladesh|880,Barbados|1,Belarus|375,Belgium|32,Belize|501,Benin|229,Bhutan|975,Bolivia|591,Bosnia and Herzegovina|387,Botswana|267,Brazil|55,Brunei|673,Bulgaria|359,Burkina Faso|226,Burundi|257,Cambodia|855,Cameroon|237,Cape Verde|238,Central African Republic|236,Chad|235,Chile|56,China|86,Colombia|57,Comoros|269,Congo|242,Costa Rica|506,Cote d'Ivoire|225,Croatia|385,Cyprus|357,Czech Republic|420,DR Congo|243,Denmark|45,Djibouti|253,Dominica|1,Dominican Republic|1,Ecuador|593,Egypt|20,El Salvador|503,Equatorial Guinea|240,Eritrea|291,Estonia|372,Eswatini|268,Ethiopia|251,Fiji|679,Finland|358,France|33,Gabon|241,Gambia|220,Georgia|995,Germany|49,Ghana|233,Greece|30,Grenada|1,Guatemala|502,Guinea|224,Guinea-Bissau|245,Guyana|592,Haiti|509,Honduras|504,Hong Kong|852,Hungary|36,Iceland|354,India|91,Indonesia|62,Iraq|964,Ireland|353,Italy|39,Jamaica|1,Japan|81,Jordan|962,Kazakhstan|7,Kenya|254,Kiribati|686,Kosovo|383,Kuwait|965,Kyrgyzstan|996,Laos|856,Latvia|371,Lebanon|961,Lesotho|266,Liberia|231,Libya|218,Liechtenstein|423,Lithuania|370,Luxembourg|352,Macau|853,Madagascar|261,Malawi|265,Malaysia|60,Maldives|960,Mali|223,Malta|356,Marshall Islands|692,Mauritania|222,Mauritius|230,Mexico|52,Micronesia|691,Moldova|373,Monaco|377,Mongolia|976,Montenegro|382,Morocco|212,Mozambique|258,Myanmar|95,Namibia|264,Nauru|674,Nepal|977,Netherlands|31,New Zealand|64,Nicaragua|505,Niger|227,Nigeria|234,North Macedonia|389,Norway|47,Oman|968,Pakistan|92,Palau|680,Palestine|970,Panama|507,Papua New Guinea|675,Paraguay|595,Peru|51,Philippines|63,Poland|48,Portugal|351,Qatar|974,Romania|40,Russia|7,Rwanda|250,Saint Kitts and Nevis|1,Saint Lucia|1,Saint Vincent and the Grenadines|1,Samoa|685,San Marino|378,Sao Tome and Principe|239,Saudi Arabia|966,Senegal|221,Serbia|381,Seychelles|248,Sierra Leone|232,Singapore|65,Slovakia|421,Slovenia|386,Solomon Islands|677,Somalia|252,South Africa|27,South Korea|82,South Sudan|211,Spain|34,Sri Lanka|94,Sudan|249,Suriname|597,Sweden|46,Switzerland|41,Syria|963,Taiwan|886,Tajikistan|992,Tanzania|255,Thailand|66,Timor-Leste|670,Togo|228,Tonga|676,Trinidad and Tobago|1,Tunisia|216,Turkey|90,Turkmenistan|993,Tuvalu|688,Uganda|256,Ukraine|380,United Arab Emirates|971,United Kingdom|44,Uruguay|598,Uzbekistan|998,Vanuatu|678,Venezuela|58,Vietnam|84,Yemen|967,Zambia|260,Zimbabwe|263"
+    .split(',').map(function(s){ var p = s.split('|'); return { name: p[0], code: '+' + p[1] }; });
+
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var cfg = UPGM_CONFIG;
+    var form = document.forms['WebToLeads6766076000002418019'];
+    var dl = $('countries'), dial = $('Dial_Code'), local = $('Phone_Local'), phoneHidden = $('Phone');
+    var sendBtn = $('otpSend'), box = $('otpBox'), codeIn = $('otpCode'), verifyBtn = $('otpVerify'),
+        resendBtn = $('otpResend'), okBox = $('otpOk'), msg = $('otpMsg'), changeBtn = $('otpChange');
+    var verifiedPhone = null, sentPhone = null, timer = null;
+
+    /* Country list + dial codes */
+    var codes = {};
+    UPGM_COUNTRIES.forEach(function(c){
+      var o = document.createElement('option'); o.value = c.name; dl.appendChild(o);
+      codes[c.code] = true;
+    });
+    Object.keys(codes).sort(function(a, b){ return a.length - b.length || a.localeCompare(b, 'en', {numeric: true}); })
+      .sort(function(a, b){ return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10); })
+      .forEach(function(code){ var o = document.createElement('option'); o.value = code; o.textContent = code; dial.appendChild(o); });
+    dial.value = cfg.defaultDialCode;
+    $('Country').addEventListener('change', function(){
+      var v = this.value.trim().toLowerCase();
+      for (var i = 0; i < UPGM_COUNTRIES.length; i++) {
+        if (UPGM_COUNTRIES[i].name.toLowerCase() === v) { if (!verifiedPhone) dial.value = UPGM_COUNTRIES[i].code; break; }
+      }
+    });
+
+    function fullPhone(){
+      var digits = local.value.replace(/\D/g, '').replace(/^0+/, '');
+      return digits ? dial.value + digits : '';
+    }
+    function say(t, isErr){ msg.textContent = t || ''; msg.className = 'otp-msg' + (isErr ? ' err' : ''); }
+    function startResendTimer(){
+      var left = cfg.resendSeconds; resendBtn.disabled = true; clearInterval(timer);
+      resendBtn.textContent = 'Resend code in ' + left + 's';
+      timer = setInterval(function(){
+        left--; if (left <= 0) { clearInterval(timer); resendBtn.disabled = false; resendBtn.textContent = 'Resend code'; }
+        else resendBtn.textContent = 'Resend code in ' + left + 's';
+      }, 1000);
+    }
+    function setVerified(p){
+      verifiedPhone = p; phoneHidden.value = p;
+      box.hidden = true; okBox.hidden = false; sendBtn.hidden = true;
+      local.readOnly = true; dial.disabled = true;
+      form.classList.add('phone-ok'); say(''); $('submitErr').textContent = '';
+    }
+    function resetVerification(){
+      verifiedPhone = null; sentPhone = null; phoneHidden.value = '';
+      okBox.hidden = true; box.hidden = true; sendBtn.hidden = false; sendBtn.disabled = false; sendBtn.textContent = 'Get OTP';
+      local.readOnly = false; dial.disabled = false; form.classList.remove('phone-ok'); codeIn.value = '';
+    }
+    local.addEventListener('input', function(){ if (sentPhone && fullPhone() !== sentPhone) { resetVerification(); say(''); } });
+    dial.addEventListener('change', function(){ if (sentPhone) { resetVerification(); say(''); } });
+    changeBtn.addEventListener('click', function(){ resetVerification(); local.focus(); });
+
+    /* ---------- OTP providers ---------- */
+    var providers = {
+      test: {
+        send: function(){ return Promise.resolve(); },
+        verify: function(p, code){ return Promise.resolve(code === '123456'); }
+      },
+      endpoint: {
+        send: function(p){ return post(cfg.endpoint.sendUrl, { phone: p }); },
+        verify: function(p, code){ return post(cfg.endpoint.verifyUrl, { phone: p, code: code }).then(function(){ return true; }, function(){ return false; }); }
+      },
+      firebase: (function(){
+        var ready = null, confirmation = null, verifier = null;
+        function load(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+        function init(){
+          if (!ready) ready = load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+            .then(function(){ return load('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'); })
+            .then(function(){ firebase.initializeApp(cfg.firebase); });
+          return ready;
+        }
+        return {
+          send: function(p){
+            return init().then(function(){
+              if (!verifier) verifier = new firebase.auth.RecaptchaVerifier('otpRecaptcha', { size: 'invisible' });
+              return firebase.auth().signInWithPhoneNumber(p, verifier);
+            }).then(function(c){ confirmation = c; });
+          },
+          verify: function(p, code){
+            if (!confirmation) return Promise.resolve(false);
+            return confirmation.confirm(code).then(function(){ firebase.auth().signOut(); return true; }, function(){ return false; });
+          }
+        };
+      })()
+    };
+    function post(url, body){
+      if (!url) return Promise.reject(new Error('OTP endpoint is not set'));
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.ok) throw new Error(j.message || 'Request failed'); return j; }); });
+    }
+    var provider = providers[cfg.otpProvider] || providers.test;
+    if (cfg.otpProvider === 'test' || !providers[cfg.otpProvider]) {
+      var note = document.createElement('div'); note.className = 'otp-test';
+      note.innerHTML = '<b>Test mode:</b> no SMS is sent yet. Use code <b>123456</b> to verify. (Set the SMS provider in UPGM_CONFIG before going live.)';
+      form.insertBefore(note, form.querySelector('.zprivacy'));
+    }
+
+    function sendOtp(){
+      var p = fullPhone();
+      if (p.replace(/\D/g, '').length < 7) { say('Please enter a valid mobile number.', true); local.focus(); return; }
+      sendBtn.disabled = true; resendBtn.disabled = true; sendBtn.textContent = 'Sending...'; say('');
+      provider.send(p).then(function(){
+        sentPhone = p; $('otpTo').textContent = p; box.hidden = false; sendBtn.textContent = 'Code sent';
+        codeIn.value = ''; codeIn.focus(); startResendTimer();
+        say('We sent a one-time code by SMS.');
+      }, function(e){
+        sendBtn.disabled = false; sendBtn.textContent = 'Get OTP'; resendBtn.disabled = false;
+        say('We could not send the code. Please check the number and try again.', true);
+        if (window.console) console.error('OTP send failed', e);
+      });
+    }
+    function verifyOtp(){
+      var code = codeIn.value.replace(/\D/g, '');
+      if (code.length < 4) { say('Please enter the code we sent you.', true); codeIn.focus(); return; }
+      verifyBtn.disabled = true; verifyBtn.textContent = 'Checking...';
+      provider.verify(sentPhone, code).then(function(ok){
+        verifyBtn.disabled = false; verifyBtn.textContent = 'Verify';
+        if (ok) setVerified(sentPhone); else { say('That code is not correct. Please try again.', true); codeIn.select(); }
+      });
+    }
+    sendBtn.addEventListener('click', sendOtp);
+    resendBtn.addEventListener('click', sendOtp);
+    verifyBtn.addEventListener('click', verifyOtp);
+    codeIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); verifyOtp(); } });
+    local.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !verifiedPhone) { e.preventDefault(); sendOtp(); } });
+
+    /* ---------- Submit: Zoho in hidden iframe, then Thank You page ---------- */
+    var thanksUrl = new URL(cfg.thankYouPage, window.location.href).href;
+    if (/^https?:/.test(thanksUrl)) $('zReturnURL').value = thanksUrl;
+
+    window.upgmSubmit = function(e){
+      document.charset = 'UTF-8';
+      var err = $('submitErr'); err.textContent = '';
+      if (!verifiedPhone || verifiedPhone !== fullPhone()) {
+        err.textContent = 'Please verify your phone number with the OTP before signing up.';
+        if (box.hidden) sendBtn.focus(); else codeIn.focus();
+        return false;
+      }
+      phoneHidden.value = verifiedPhone;
+      var ln = $('Last_Name_Input').value.trim();
+      $('Last_Name').value = ln || '-';
+      var exp = $('Trading_Experience').value, f = cfg.tradingExperienceField;
+      if (exp && f) {
+        var h = form.querySelector('input[data-upgm-exp]');
+        if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.setAttribute('data-upgm-exp', '1'); form.appendChild(h); }
+        h.name = f; h.value = (f === 'Description' ? 'Trading Experience: ' : '') + exp;
+      }
+      if (checkMandatory6766076000002418019() === false) return false;
+      var sub = form.querySelector('.formsubmit'); sub.value = 'Submitting...';
+      var done = false;
+      function go(){ if (done) return; done = true; window.location.href = thanksUrl; }
+      $('zf_lead_frame').addEventListener('load', function(){ setTimeout(go, 300); }, { once: true });
+      setTimeout(go, 6000);
+      return true;
+    };
   })();
 </script>
 <!-- Do not remove this --- Analytics Tracking code starts -->

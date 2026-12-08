@@ -1,87 +1,53 @@
-UP Global Markets registration microsite
-=======================================
+UP Global Markets - Gold Landing Page (registration + OTP update)
+=================================================================
 
-Deploy the OTP fix
-------------------
-For an existing copy, replace signup.html in the registration site's current
-folder. If the host/CDN caches HTML, refresh that page's cached copy. All of
-the updated registration JavaScript is inside signup.html.
+Files
+- index.html      Landing page (unchanged). Every "Trade now" button opens signup.html.
+- signup.html     "Register Now" form: First Name*, Last Name, Email*, Country*,
+                  Trading Experience, Phone Number* with OTP verification.
+                  Account details (leverage etc.) are shown below the form.
+- thank-you.html  Shown after a successful sign-up. Replaces the old redirect
+                  to client.upforex.live.
+- assets/         Original images (pages embed them inline; optional).
 
-For a fresh deployment, serve index.html, signup.html and thank-you.html
-from the same folder on your HTTPS host. The original image assets are in
-assets/. The Firebase SDK and its verification challenge require internet
-access from the visitor's browser.
+Upload all three HTML files to the SAME folder.
 
-Why OTP could fail
-------------------
-The old page added the selected country code a second time when someone
-pasted a full international phone number. It also remembered a failed SDK
-download until the page was refreshed. A single error message hid service
-configuration, browser verification and network errors.
+Settings: open signup.html and search for UPGM_CONFIG.
+1. Phone OTP  (otpProvider)
+   - 'test'     NO SMS IS SENT. Code is always 123456 and a yellow
+                "Test mode" notice is shown. Do not go live like this.
+   - 'firebase' (current, project upgm-landing) Firebase Phone Authentication. Keys filled in;
+                add your domain under Firebase >
+                Authentication > Settings > Authorized domains.
+   - 'endpoint' Your own server / SMS gateway (Twilio Verify, MSG91...).
+                POST {"phone"} to sendUrl, POST {"phone","code"} to verifyUrl,
+                both answer {"ok": true}.
+   Sign Up stays blocked until the phone number is verified.
 
-The updated page sends one international number, allows a retry after an SDK
-load failure and starts a fresh browser verification for each SMS request.
-When the provider reports an error, the page displays a reason and reference
-code where available. Editing the number invalidates the old verification.
+2. Zoho CRM (lead saving)
+   - Same Zoho Web-to-Lead form as before (ID 6766076000002418019).
+   - Phone is sent in international format, e.g. +971501234567.
+   - Zoho requires Last Name: if the visitor leaves it empty, "-" is sent.
+   - Trading Experience is sent in "Description" as
+     "Trading Experience: Beginner". To store it in its own field, add a
+     "Trading Experience" field to the Zoho web form and put its field name
+     in tradingExperienceField.
 
-Configure real SMS for this alternate site
-------------------------------------------
-The supplied Firebase project is upgm-landing. Find UPGM_CONFIG in signup.html
-to review the public Firebase web configuration.
+3. Confirmation email
+   - Sent by Zoho CRM, not by the page. Set it up in Zoho CRM: Setup >
+     Automation > Workflow Rules (module Leads, on Create, action Email
+     Notification to the Lead), or the web form's acknowledgement email.
 
-1. In Firebase Console, open Authentication > Sign-in method and enable Phone.
-2. In Authentication > Settings > Authorized domains, add the exact hostname
-   on which visitors open the registration form. Include each hostname you serve.
-   Keep the existing Firebase authDomain setting from the project's web config.
-3. Under Authentication > Settings > SMS region policy, allow the destination
-   countries you serve.
-4. Confirm the project has active Blaze billing and SMS quota. If its Google
-   Cloud API key has website restrictions, check that the registration site's
-   origin is allowed. Keep restrictions in place.
-5. Open the deployed HTTPS URL for a delivery test. Use a number you control.
-   To exercise the Firebase flow without a billable SMS, use a fictional number
-   and its test code configured in the Firebase console.
+Note: OTP is checked in the browser; a determined user could bypass it and
+post to Zoho directly. For strict enforcement, verify server-side.
 
-Error guide
------------
-auth/unauthorized-domain or auth/app-not-authorized
-    Check the registration hostname and the web API key's restrictions.
-auth/operation-not-allowed or auth/sms-region-not-allowed
-    Check the Phone sign-in method and the destination country's SMS policy.
-auth/billing-not-enabled, auth/quota-exceeded or auth/too-many-requests
-    Check billing or quota as indicated. For throttling, wait before retrying.
-otp/sdk-load or auth/network-request-failed
-    Check the browser's network connection and that your host's content policy
-    allows the Firebase SDK and verification challenge. Then retry Get OTP.
-auth/captcha-check-failed or auth/invalid-app-credential
-    Retry the browser challenge on the authorized HTTPS host.
-auth/invalid-verification-code or auth/code-expired
-    Use the six digits from the latest SMS, or request a new code after expiry.
-
-Registration and Zoho
----------------------
-After the displayed phone is verified, the standard Zoho Web-to-Lead form
-receives that number along with the original lead fields. Zoho controls the
-redirect to thank-you.html after submission. The page does not create an MT5
-account; the client portal is a separate step. Confirmation emails are managed
-by Zoho. Optional Trading Experience is sent in Description unless a custom
-Zoho field is configured. An empty last name is sent as a hyphen.
-
-This static page checks the phone in the registration browser. If OTP must
-be enforced for every lead at the CRM boundary, a trusted server must verify
-the phone credential before creating the lead.
-
-Optional SMS endpoint
----------------------
-The active provider is firebase. To use an existing verification server, set
-otpProvider to 'endpoint' and configure endpoint.sendUrl and endpoint.verifyUrl.
-Send accepts POST JSON {"phone":"+..."} and responds {"ok":true}. Verify
-accepts {"phone":"+...","code":"......"} and returns {"ok":true} only for a
-correct, unexpired code issued to that phone. Use {"ok":false} for a mismatch.
-An optional challengeId returned by send is included in the verify request.
-Keep SMS gateway credentials on the server.
-
-References
-----------
-https://firebase.google.com/docs/auth/web/phone-auth
-https://firebase.google.com/docs/auth/limits
+3. Meta Pixel + Conversions API (added 2026-12-07)
+   - Meta Pixel 2299168244265764 is on all three pages (PageView).
+   - thank-you.html fires CompleteRegistration with an Event ID created on
+     signup.html. The same Event ID goes to Zoho in the "Meta Tracking" lead
+     field, and the Zoho function meta_capi_registration sends the server
+     event to Meta, so Meta de-duplicates the two.
+   - signup.html > UPGM_CONFIG > metaTrackingField = the Zoho web form name
+     of the "Meta Tracking" field (e.g. 'LEADCF7'). Empty = server part off.
+   - Client IP is read with api64.ipify.org (free, no key).
+   - The access token is ONLY in the Zoho function, never in these pages.

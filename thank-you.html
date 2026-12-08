@@ -312,6 +312,31 @@ footer b{color:#fff}
 .ty-icon svg{display:block;animation:typop .6s var(--ease) both}
 @keyframes typop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2299168244265764');
+fbq('track', 'PageView');
+/* CompleteRegistration (browser side). The same Event ID is sent to Meta from
+   Zoho CRM (server side), so Meta counts the registration only once. */
+try {
+  var upgmEid = sessionStorage.getItem('upgm_reg_eid');
+  if (upgmEid) {
+    fbq('track', 'CompleteRegistration', {}, { eventID: upgmEid });
+    sessionStorage.removeItem('upgm_reg_eid');
+  }
+} catch (e) {}
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2299168244265764&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
